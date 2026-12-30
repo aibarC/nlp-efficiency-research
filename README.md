@@ -2,13 +2,24 @@
 
 **When is a language model worth the extra cost of classifying a city service request?**
 
-[First notebook · English](notebooks/en/01_data_audit.ipynb) · [Как работать с Colab и Git](docs/colab-ru.md) · [Study design](#study-design)
+| Lesson | Source | Start a CPU session |
+| --- | --- | --- |
+| 01 · Audit before modeling | [Eight invented cases](notebooks/en/01_data_audit.ipynb) | [Open in Colab ↗](https://colab.research.google.com/github/aibarC/nlp-efficiency-research/blob/main/notebooks/en/01_data_audit.ipynb) |
+| 02 · Load and explore Bloomington | [Live data and a Russian walkthrough](notebooks/en/02_load_and_explore.ipynb) | [Open in Colab ↗](https://colab.research.google.com/github/aibarC/nlp-efficiency-research/blob/main/notebooks/en/02_load_and_explore.ipynb) |
+
+[Как открыть приватный ноутбук и сохранить изменения](docs/colab-ru.md) · [Результаты EDA](docs/eda-ru.md) · [Study design](#study-design)
 
 ## Start here
 
-Open [01 · Audit before modeling](notebooks/en/01_data_audit.ipynb) in Jupyter or upload the file to [Google Colab](https://colab.research.google.com/) using **File → Upload notebook**. Use a CPU runtime and **Runtime → Run all**. The notebook is self-contained and uses only Python's standard library.
+The links open the file on `main`. For a private repository, Colab needs GitHub access. Save your edits before reopening a lesson to pick up changes.
 
-The first lesson uses **eight invented examples** to show how two different incidents can have the same description, how labels can disagree, and why the same incident must never cross a split. A failed check is part of the exercise and is caught in the notebook. There are no real requests, trained models or benchmark scores in this repository.
+**01 · Audit before modeling.** Use **Runtime → Run all**. The notebook is self-contained and uses only Python's standard library.
+
+The first lesson uses **eight invented examples** to show how two different incidents can have the same description, how labels can disagree, and why the same incident must never cross a split. A failed check is part of the exercise and is caught in the notebook. The repository contains aggregate figures. Raw messages, trained models and benchmark scores are excluded.
+
+**Ready for the live source?** Open [02 · Load and explore Bloomington](notebooks/en/02_load_and_explore.ipynb). It is independent of lesson 01. The source is a US city portal. Language verification is pending. The teaching notes are in Russian. In Colab, use a CPU runtime and **Shift + Enter** through section А for five rows. In Б, assemble all API pages into one table. Compare page-level and global outliers in В7. Running all sections downloads the pre-2025 history for the two selected channels into session memory. No Drive mount or training is required.
+
+[Как прочитать результаты и проверить свой запуск](docs/eda-ru.md)
 
 ## Study design
 
@@ -20,7 +31,7 @@ The first lesson uses **eight invented examples** to show how two different inci
 | What do we compare? | A majority baseline, a keyword rule, TF-IDF with a linear classifier, word vectors, an encoder and two sizes of a generative model. |
 | What counts as success? | Quality per category, macro-F1, actual errors per 1,000, latency, throughput and memory on documented hardware. Monetary cost requires a stated rate. |
 
-**Next milestone** — audit the source, verify the label definitions and freeze a split before fitting the first model. A recorded service category can differ from the team that ultimately handles a case. We will keep those outcomes separate.
+**Next milestone** — verify the language, label definitions and incident groups, then freeze a split before fitting the first model. A recorded service category can differ from the team that ultimately handles a case. We will keep those outcomes separate.
 
 ## Roadmap
 
@@ -30,7 +41,7 @@ The first lesson uses **eight invented examples** to show how two different inci
 
 ## Working locally
 
-The tracked notebook lives at `notebooks/en/01_data_audit.ipynb`. Keep a single working copy. The [Russian guide](docs/colab-ru.md) covers the round trip through Colab and how that changes if you connect GitHub later.
+The notebooks live in `notebooks/en/`. Keep one working copy of each file. The [Russian guide](docs/colab-ru.md) covers GitHub access, saving a notebook from Colab and checking local changes.
 
 Check the notebook before committing. These commands read the files without running their cells.
 
